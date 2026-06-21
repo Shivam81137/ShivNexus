@@ -29,8 +29,8 @@ Most caches are either too "greedy" (LRU — remembers only recent items) or too
 **How it works:**
 - 📌 **T1**: Recently accessed items (light weight)
 - 🔥 **T2**: Frequently accessed items (hot set)
-- 👻 **B1**: Ghost recency list (recently evicted metadata)
-- 👻 **B2**: Ghost frequency list (frequently evicted metadata)
+-  **B1**: Ghost recency list (recently evicted metadata)
+-  **B2**: Ghost frequency list (frequently evicted metadata)
 
 When items are evicted, they leave a "ghost" behind. If you request an evicted item again, the cache learns and adjusts its adaptive parameter `p` to keep more recency-focused items next time.
 
