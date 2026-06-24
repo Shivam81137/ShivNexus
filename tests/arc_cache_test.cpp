@@ -533,7 +533,3 @@ TEST_F(ExtendedStressTest, 10MillionOperations) {
     cache->print_diagnostic_report();
 }
 
-int main(int argc, char** argv) {
-    ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}

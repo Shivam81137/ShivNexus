@@ -10,10 +10,10 @@ using namespace std;
 namespace ShivNexus {
 
     enum class ListType : uint8_t {
-        T1 = 0,  // Top Recency list
-        T2 = 1,  // Top Frequency list
-        B1 = 2,  // Bottom Recency ghost list
-        B2 = 3   // Bottom Frequency ghost list
+        T1 = 0,
+        T2 = 1,
+        B1 = 2,
+        B2 = 3
     };
 
     template<typename KeyType, typename ValueType>

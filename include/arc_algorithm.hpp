@@ -5,6 +5,8 @@
 #include <cmath>
 #include <algorithm>
 
+#include "lockfree_list.hpp"
+
 using namespace std;
 
 namespace ShivNexus {
@@ -91,7 +93,7 @@ namespace ShivNexus {
         ListType select_eviction_victim(uint64_t current_len_t1,
                                         uint64_t current_len_t2,
                                         uint64_t current_target_p) {
-            if (current_len_t1 >= max(1UL, current_target_p)) {
+            if (current_len_t1 >= max<uint64_t>(1UL, current_target_p)) {
                 return ListType::T1;
             } else if (current_len_t2 > 0) {
                 return ListType::T2;
@@ -122,10 +124,10 @@ namespace ShivNexus {
             return cache_size;
         }
 
-    private:
+     private:
         void adapt_target_p_increase() {
             uint64_t current_p = target_p.load(memory_order_acquire);
-            uint64_t new_p = min(current_p + 1, cache_size);
+            uint64_t new_p = min<uint64_t>(current_p + 1, cache_size);
 
             target_p.compare_exchange_weak(
                 current_p, new_p,
